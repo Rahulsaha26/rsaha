@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahul Saha | Remote Sensing & GIS</title>
+<meta name="description" content="Portfolio of Rahul Saha, Remote Sensing Analyst: LULC mapping, crop zoning, land suitability and hazard analysis in Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f6f1; --ink:#12281f; --mute:#52665c; --line:#cfdccf; --card:#fbfdfa;
+  --n1:#8c5a2b; --n2:#d9b44a; --n3:#a7c957; --n4:#4f9d4f; --n5:#1f6b3a; --water:#2a78a3;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0f1a15; --ink:#e6f0e6; --mute:#9db3a5; --line:#24382d; --card:#14231c; --water:#6cb6dd}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--water)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+nav{display:flex;gap:1.5rem;padding:1.25rem 0;flex-wrap:wrap;align-items:center}
+nav b{font:800 1.15rem var(--head);margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding:2.5rem 0 4rem}
+h1{font:800 clamp(2.6rem,6vw,4.4rem)/1.02 var(--head);margin:0 0 1.25rem;letter-spacing:-.02em}
+.lede{max-width:34rem;color:var(--mute);margin:0 0 1.75rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{padding:.7rem 1.2rem;border-radius:999px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.map{position:relative}
+#ndvi{width:100%;aspect-ratio:1/1;display:block;border-radius:14px;image-rendering:auto;border:1px solid var(--line);cursor:crosshair}
+.read{position:absolute;left:12px;top:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:.25rem .6rem;border-radius:8px;font-size:.85rem}
+.legend{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;font-size:.85rem;color:var(--mute)}
+.legend i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--n1),var(--n2),var(--n3),var(--n4),var(--n5))}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.8rem,3.5vw,2.4rem)/1.1 var(--head);margin:0 0 .5rem;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 2rem;max-width:40rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{border-left:4px solid var(--n4);padding-left:1rem}
+.stat b{display:block;font:800 2rem var(--head)}
+.stat span{color:var(--mute);font-size:.95rem}
+.tl{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.75rem 1rem}
+.tl li::before{content:"";position:absolute;left:-2.05rem;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--c,var(--n4));border:3px solid var(--paper)}
+.tl h3{margin:0;font:700 1.2rem var(--head)}
+.tl .when{color:var(--mute);font-size:.9rem}
+.tl p{margin:.3rem 0 0;max-width:46rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.filters button{font:500 .95rem var(--body);padding:.4rem .9rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:6px;padding:1.25rem;display:flex;flex-direction:column;gap:.6rem}
+.card img{width:100%;border-radius:4px;display:block}
+.card h3{margin:0;font:700 1.15rem/1.25 var(--head)}
+.card .org{color:var(--mute);font-size:.9rem;margin:0}
+.card p{margin:0;font-size:.98rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.4rem}
+.tags span{font-size:.8rem;padding:.15rem .55rem;border-radius:6px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
+.skills h3{font:700 1.05rem var(--head);margin:0 0 .5rem}
+.skills ul{margin:0;padding-left:1.1rem;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.two h3{font:700 1.15rem var(--head);margin:0 0 .6rem}
+.two ul{margin:0;padding-left:1.1rem}
+.two li{margin-bottom:.4rem}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--mute)}
+@media (max-width:820px){.hero,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+  <b>Rahul Saha</b>
+  <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">Education</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Mapping land, crops and risk from space.</h1>
+    <p class="lede">I'm a Remote Sensing Analyst at the Bangladesh Agricultural Research Council. I turn satellite and drone imagery into land cover maps, crop zones and hazard assessments that planners can use.</p>
+    <div class="btns">
+      <a class="btn fill" href="#projects">See my projects</a>
+      <a class="btn" href="mailto:rsaha.udd@gmail.com">Email me</a>
+    </div>
+  </div>
+  <figure class="map" style="margin:0">
+    <canvas id="ndvi" width="360" height="360" role="img" aria-label="Generated vegetation index map in the style of NDVI. Hover to read values."></canvas>
+    <div class="read" id="read" aria-live="off">Hover the map</div>
+    <figcaption class="legend"><span>Bare soil</span><i></i><span>Dense crops</span></figcaption>
+  </figure>
+</header>
+
+<section aria-label="Summary">
+  <div class="stats">
+    <div class="stat"><b>5+</b><span>years in GIS and remote sensing</span></div>
+    <div class="stat"><b>4</b><span>organisations: BARC, UDD, CEGIS, DDC</span></div>
+    <div class="stat"><b>3.91</b><span>M.Sc. GPA out of 4.00</span></div>
+    <div class="stat"><b>6</b><span>training and certification courses</span></div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <p class="sub">From digitizing cadastral maps to crop zoning for a national project.</p>
+  <ol class="tl">
+    <li style="--c:var(--n5)"><h3>Remote Sensing Analyst, BARC</h3><div class="when">Sep 2026 to present</div><p>Land suitability assessment and crop zoning for Upazilas across Bangladesh (Phase-II).</p></li>
+    <li style="--c:var(--n4)"><h3>Junior GIS/RS Expert, Urban Development Directorate</h3><div class="when">Oct 2024 to Jun 2026</div><p>Thematic maps, LULC classification, and GIS models for spatial planning and hazard assessment.</p></li>
+    <li style="--c:var(--n3)"><h3>Research Consultant, CEGIS</h3><div class="when">Jul 2023 to Sep 2024</div><p>Satellite image classification, cropping pattern extraction, accuracy assessment and geodatabase management.</p></li>
+    <li style="--c:var(--n2)"><h3>GIS Analyst, Development Design Consultants</h3><div class="when">Jan 2023 to Jul 2023</div><p>Georeferenced and digitized Mauza maps, edge matching, and survey form design.</p></li>
+    <li style="--c:var(--n1)"><h3>Research Assistant, Jagannath University</h3><div class="when">Jan 2021 to Dec 2022</div><p>GIS and RS analysis, drone image capture and orthomosaicing, research articles and proposals.</p></li>
+  </ol>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="sub">Filter by theme. Add your map exports to an <code>assets</code> folder and set the <code>img</code> field to show them on each card.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="skills">
+  <h2>Skills and tools</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="skills">
+    <div><h3>GIS</h3><ul><li>ArcGIS Pro, ArcGIS, QGIS</li><li>Geodatabases, digitizing, edge matching</li><li>Spatial modeling, geostatistics</li></ul></div>
+    <div><h3>Remote sensing</h3><ul><li>Google Earth Engine, ERDAS Imagine</li><li>NDVI, EVI, NDWI, change detection</li><li>Supervised classification, accuracy assessment</li></ul></div>
+    <div><h3>Drones and hydrology</h3><ul><li>Pix4D orthomosaics</li><li>Stream and groundwater analysis</li><li>Riverbank erosion and accretion</li></ul></div>
+    <div><h3>Data and reporting</h3><ul><li>Python, R, IBM SPSS</li><li>Technical reports, cartography</li><li>Field survey design</li></ul></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Education and credentials</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="two">
+    <div>
+      <h3>Education</h3>
+      <ul>
+        <li><b>M.Sc. Geography and Environment</b>, Jagannath University, 2019 to 2020. GPA 3.91 / 4.00</li>
+        <li><b>B.Sc. Geography and Environment</b>, Jagannath University, 2016 to 2019. GPA 3.69 / 4.00</li>
+      </ul>
+      <h3 style="margin-top:1.5rem">Publication</h3>
+      <ul><li><a href="https://doi.org/10.1108/SEAMJ-04-2023-0033">The challenges and coping of Rohingya refugees: a comparative study of registered and non-registered Rohingya refugees in Bangladesh</a></li></ul>
+    </div>
+    <div>
+      <h3>Certifications</h3>
+      <ul>
+        <li>Esri MOOC: Climate Action (2023)</li>
+        <li>Esri MOOC: Imagery Action (2021)</li>
+        <li>Disaster Response Exercise &amp; Exchange, Bangladesh (2019)</li>
+        <li>NASA ARSET Remote Sensing Training (2018)</li>
+        <li>Remote Sensing course, Geo University (2018)</li>
+        <li>GIS certificate course, Dhaka University (2017)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="sub">Open to research, mapping and land-use planning work.</p>
+  <div class="btns">
+    <a class="btn fill" href="mailto:rsaha.udd@gmail.com">rsaha.udd@gmail.com</a>
+    <a class="btn" href="https://github.com/YOUR-USERNAME">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a>
+  </div>
+</section>
+<footer>Rahul Saha, Dhaka, Bangladesh</footer>
+</div>
+
+<script>
+/* Generated NDVI-style map: value noise + contour lines. Hover to read values. */
+(function(){
+  var c=document.getElementById('ndvi'),x=c.getContext('2d'),W=c.width,H=c.height;
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  var G=10,g=[];for(var i=0;i<=G;i++){g[i]=[];for(var j=0;j<=G;j++)g[i][j]=rnd()}
+  function sm(t){return t*t*(3-2*t)}
+  function noise(px,py){var gx=px*G,gy=py*G,i=Math.min(G-1,Math.floor(gx)),j=Math.min(G-1,Math.floor(gy)),fx=sm(gx-i),fy=sm(gy-j);
+    var a=g[i][j],b=g[i+1][j],d=g[i][j+1],e=g[i+1][j+1];return (a*(1-fx)+b*fx)*(1-fy)+(d*(1-fx)+e*fx)*fy}
+  var V=new Float32Array(W*H);
+  for(var y=0;y<H;y++)for(var xx=0;xx<W;xx++){
+    var u=xx/W,v=y/H;
+    var n=noise(u,v)*.6+noise((u*2)%1,(v*2)%1)*.3+noise((u*4)%1,(v*4)%1)*.1;
+    var r=Math.abs(v-.5-.18*Math.sin(u*6.5)); /* river */
+    if(r<.018)n=0;
+    V[y*W+xx]=n}
+  var st=[[0,[140,90,43]],[.25,[217,180,74]],[.5,[167,201,87]],[.75,[79,157,79]],[1,[31,107,58]]];
+  function col(t){t=Math.max(0,Math.min(1,(t-.2)/.6));for(var k=1;k<st.length;k++){if(t<=st[k][0]){var a=st[k-1],b=st[k],f=(t-a[0])/(b[0]-a[0]);
+    return [0,1,2].map(function(m){return a[1][m]+(b[1][m]-a[1][m])*f})}}return st[4][1]}
+  var im=x.createImageData(W,H);
+  for(var p=0;p<W*H;p++){
+    var val=V[p],cc=col(val),band=Math.floor(val*14),px=p%W,edge=false;
+    if(px<W-1&&Math.floor(V[p+1]*14)!==band)edge=true;
+    if(p+W<W*H&&Math.floor(V[p+W]*14)!==band)edge=true;
+    var k=edge?.82:1;
+    if(val===0){cc=[42,120,163];k=1}
+    im.data[p*4]=cc[0]*k;im.data[p*4+1]=cc[1]*k;im.data[p*4+2]=cc[2]*k;im.data[p*4+3]=255}
+  x.putImageData(im,0,0);
+  var rd=document.getElementById('read');
+  c.addEventListener('pointermove',function(e){
+    var b=c.getBoundingClientRect(),px=Math.floor((e.clientX-b.left)/b.width*W),py=Math.floor((e.clientY-b.top)/b.height*H);
+    var v=V[py*W+px];if(v===0){rd.textContent='Water'}else{var nd=(-0.1+v*0.9).toFixed(2);
+      rd.textContent='NDVI '+nd+(nd<.2?' · bare':nd<.5?' · sparse':' · healthy crops')}});
+  c.addEventListener('pointerleave',function(){rd.textContent='Hover the map'});
+})();
+
+/* Projects. Edit freely; set img to e.g. "assets/crop-zoning.png" to show a map. */
+var projects=[
+ {t:'Upazila Land Suitability Assessment and Crop Zoning System, Phase-II',o:'BARC · Remote Sensing Analyst',d:'Multispectral LULC classification, vegetation index maps, and soil, climate and terrain integration for crop suitability.',tags:['LULC','NDVI / EVI / NDWI','Crop zoning','GEE'],g:'Agriculture',c:'#1f6b3a',img:''},
+ {t:'Comprehensive Development Plan for Nine Upazilas (9UpzCP)',o:'Urban Development Directorate · Junior GIS Expert',d:'Topographic, physical feature and land use maps, plus GIS models for spatial planning, hazard assessment and infrastructure.',tags:['Spatial planning','Hazard','LULC'],g:'Planning',c:'#4f9d4f',img:''},
+ {t:'Land Cover and Natural Capital Map, Collaborative Forest Management Plans',o:'CEGIS · Research Consultant · Client: Ministry of Environment, Forest and Climate Change',d:'Satellite-based land cover mapping and forest area interpretation.',tags:['Land cover','Forest','Remote sensing'],g:'Land cover',c:'#a7c957',img:''},
+ {t:'Land Use Mapping using Satellite Images',o:'CEGIS · Research Consultant · Client: Ministry of Land',d:'Land use classes and cropping pattern interpretation from imagery.',tags:['Land use','Cropping pattern'],g:'Land cover',c:'#d9b44a',img:''},
+ {t:'Landslide Hazard: Perception, Coping and Adaptation',o:'Jagannath University · UGC funded, 2020 to 2021',d:'Hotspot identification from imagery and field surveys, landslide-prone area analysis and community-based mapping.',tags:['Hazard','Community mapping','Field survey'],g:'Hazard',c:'#8c5a2b',img:''},
+ {t:'Perceptions of Environmental Pollution in Dhaka City',o:'Jagannath University · UGC funded, 2020 to 2021',d:'GIS and remote sensing analysis of pollution combined with public perception surveys.',tags:['Pollution','Survey','GIS'],g:'Environment',c:'#2a78a3',img:''},
+ {t:'M.Sc. Thesis: Carbon Sequestration Potential in Topsoil, Moheshkhali Upazila',o:'Jagannath University',d:'Geospatial estimation of topsoil carbon in Cox\u2019s Bazar.',tags:['Carbon','Soil','Geostatistics'],g:'Environment',c:'#2a78a3',img:''},
+ {t:'B.Sc. Dissertation: Air Quality of Dhaka Metropolitan Area',o:'Jagannath University',d:'Geospatial analysis of air quality across the metropolitan area.',tags:['Air quality','Urban'],g:'Environment',c:'#2a78a3',img:''},
+ {t:'Mauza Map Digitization',o:'Development Design Consultants · GIS Analyst',d:'Georeferencing and digitizing Mauza maps with error calculation and edge matching.',tags:['Georeferencing','Digitizing','Cadastral'],g:'Planning',c:'#4f9d4f',img:''}
+];
+var groups=['All'].concat(projects.map(function(p){return p.g}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var fl=document.getElementById('filters'),gr=document.getElementById('grid');
+function esc(s){return s.replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function draw(f){gr.innerHTML=projects.filter(function(p){return f==='All'||p.g===f}).map(function(p){
+  return '<article class="card" style="--c:'+p.c+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="Map from '+esc(p.t)+'" loading="lazy">':'')+
+  '<h3>'+esc(p.t)+'</h3><p class="org">'+esc(p.o)+'</p><p>'+esc(p.d)+'</p><div class="tags">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></article>'}).join('');
+  [].forEach.call(fl.children,function(b){b.setAttribute('aria-pressed',b.textContent===f)})}
+groups.forEach(function(n){var b=document.createElement('button');b.textContent=n;b.onclick=function(){draw(n)};fl.appendChild(b)});
+draw('All');
+</script>
+</body>
+</html>
