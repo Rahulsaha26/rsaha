@@ -1,17 +1,16 @@
 # Rahul Saha — Geospatial Portfolio
 
-A responsive, single-page GitHub Pages portfolio for Rahul Saha.
+A responsive GitHub Pages portfolio for Rahul Saha, Remote Sensing Analyst and GIS professional.
 
-## Publish with GitHub Pages
-1. Extract this ZIP.
-2. Upload the contents of this folder (not the enclosing folder) to the root of `Rahulsaha26/rsaha`.
-3. Commit the files to the `main` branch.
-4. In GitHub, open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-6. Your site will be available at `https://rahulsaha26.github.io/rsaha/` after GitHub Pages finishes deploying.
+## Website
+https://rahulsaha26.github.io/rsaha/
 
-## Before publishing
-- The project-card graphics are illustrative placeholders, not actual project outputs. Replace each graphic with your own map layouts, satellite composites, drone orthomosaics or screenshots.
-- Review the CV PDF and public contact details before publishing.
-- Check dates and project descriptions for accuracy.
-- The portrait was extracted from the supplied CV.
+## Update notes
+- Homepage, profile, selected projects, career timeline, skills, education, research and contact sections.
+- Geospatial hero illustration is embedded in the page; profile portrait uses the GitHub account avatar.
+- Project-card artwork is illustrative, not a substitute for original project map outputs. Replace it with verified maps, satellite composites, orthomosaics and analysis layouts before presenting them as project evidence.
+- CV is not hosted as a downloadable file yet; visitors can request it by email.
+- Review all dates, role titles and public contact details periodically.
+
+## GitHub Pages
+Repository Settings → Pages → Deploy from a branch → `main` → `/(root)`.
